@@ -98,5 +98,5 @@ python3 Mathematics_and_Algorithms/fibonacci.py
 
 ## 📈 Roadmap & Next Steps
 - [ ] Migrate algorithm solutions to **C++** using **The Ideal Two-Step Workflow**.
-- [ ] Expand LeetCode / HackerRank problem solutions into dedicated subfolders.
+- [ ] Expand CodeForces problem solutions into dedicated subfolders.
 - [ ] Implement STL container equivalents (`std::vector`, `std::unordered_map`, `std::deque`) in C++.
