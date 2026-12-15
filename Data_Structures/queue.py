@@ -1,5 +1,5 @@
 #Implementation Of Queue#
-from Required_Functions import Queue
+from Data_Lib import Queue
 length=input("Enter Size Of Queue: ")
 MyQ=Queue(int(length)) if length!="" else Queue()
 a={1: ("Enqueue", MyQ.Enqueue),2: ("Dequeue", MyQ.Dequeue),3: ("Peek", MyQ.Peek),4: ("UnderFlow", MyQ.UnderFlow),5: ("OverFlow", MyQ.OverFlow),6: ("Size", MyQ.Size),7: ("Exit", None)}

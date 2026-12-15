@@ -1,5 +1,5 @@
 #Implementation Of Stack#
-from Required_Functions import Stack
+from Data_Lib import Stack
 length=input("Enter The Size Of Desired Stack:")
 GlassStack=Stack(int(length)) if length!="" else Stack()
 a = {1:("Push",GlassStack.Push),2:("Pop",GlassStack.Pop),3:("Top",GlassStack.Top),4:("UnderFlow",GlassStack.UnderFlow),5:("OverFlow",GlassStack.OverFlow),6:("Size",GlassStack.Size),7:("Exit",None)}

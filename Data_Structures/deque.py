@@ -1,5 +1,5 @@
 #Implementation Of Deque#
-from Required_Functions import Deque
+from Data_Lib import Deque
 length = input("Enter Size Of Deque: ")
 MyD = Deque(int(length)) if length != "" else Deque()
 a = {1: ("InsertFront", MyD.InsertFront),2: ("InsertRear", MyD.InsertRear),3: ("DeletionFront", MyD.DeletionFront),4: ("DeletionBack", MyD.DeletionBack),5: ("GetFront", MyD.GetFront),6: ("GetBack", MyD.GetBack),7: ("UnderFlow", MyD.UnderFlow),8: ("OverFlow", MyD.OverFlow),9: ("Size", MyD.Size),10: ("Exit", None)}
