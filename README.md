@@ -7,10 +7,10 @@ A modular, well-structured library of algorithms, linear data structures, mathem
 ## 📌 Repository Overview
 
 This repository aggregates foundational Python implementations covering:
-- **Data Structures**: Stacks, Queues, Deques with overflow/underflow checks and interactive CLI menus.
+- **Data Structures**: Linked lists, stacks, queues, and deques with interactive CLI menus and capacity checks.
 - **Searching & Sorting**: Linear Search, Binary Search, Modified Hash/Bucket Search, Bubble Sort, Selection Sort, Insertion Sort.
-- **Linear Algebra & Matrices**: Matrix creation (manual, random, string conversion), matrix multiplication, and determinants.
-- **Mathematical Computing**: Fibonacci memoization, Pascal's Triangle ($nCr$), Power Series expansions, Armstrong Numbers, Quadratic Equation roots, Factorials, Base Conversions, and Diophantine solvers ($x+y+z=N$).
+- **Linear Algebra & Matrices**: A matrix library and interactive CLI with arithmetic, row reduction, determinants, inverses, PLU decomposition, and a NumPy multiplication benchmark.
+- **Mathematical Computing**: Iterative Fibonacci sequences, Pascal's Triangle ($nCr$), Power Series expansions, Armstrong Numbers, Quadratic Equation roots, Factorials, Base Conversions, and solvers for equations including $x+y+z=N$.
 - **Utilities**: Countdown Timer, Random Number Generators, String/Digit manipulation, and CLI visual star patterns.
 
 ---
@@ -20,40 +20,46 @@ This repository aggregates foundational Python implementations covering:
 ```
 .
 ├── 📂 Data_Structures/
-│   ├── stack.py               # Interactive Stack (Push, Pop, Peek, Overflow/Underflow)
-│   ├── queue.py               # Interactive Queue (Enqueue, Dequeue, Peek, IsFull)
-│   ├── deque.py               # Interactive Double-Ended Queue (Front/Rear operations)
-│   └── python_lists.py        # Dynamic List operations benchmark
+│   ├── Data_Lib.py                 # Linked-list, deque, queue, and stack implementations
+│   ├── 1. Linked-List.py           # Interactive singly linked-list menu
+│   ├── 2. Doubly Linked-List.py    # Interactive doubly linked-list menu
+│   ├── 3. Deque.py                 # Interactive double-ended queue menu
+│   ├── 4. Stack.py                 # Interactive stack menu
+│   ├── 5. Queue.py                 # Interactive queue menu
+│   └── README.md                  # Data structure API and usage documentation
 │
 ├── 📂 Searching_and_Sorting/
-│   ├── binary_search.py       # O(log N) Binary Search implementation
-│   ├── linear_search.py       # O(N) Linear Search implementation
-│   ├── modified_hash_search.py# Digit-bucket based hash searching algorithm
-│   ├── bubble_sort.py         # Bubble Sort with in-place element swapping
-│   ├── selection_sort.py      # Selection Sort utilizing minimum index tracking
-│   ├── insertion_sort.py      # Insertion Sort implementation
-│   └── letter_search.py       # String search and frequency tracking
+│   ├── binary_search.py
+│   ├── linear_search.py
+│   ├── modified_hash_search.py
+│   ├── bubble_sort.py
+│   ├── selection_sort.py
+│   ├── insertion_sort.py
+│   └── letter_search.py
 │
 ├── 📂 Linear_Algebra/
-│   ├── matrix_formation.py    # Manual, random, and string-to-matrix generation
-│   ├── matrix_multiplication.py# Matrix multiplication with shape validation
-│   └── determinants.py        # Matrix determinant computations
+│   ├── Matrix_Lib.py          # Matrix class and linear algebra operations
+│   ├── main.py                # Interactive matrix CLI and NumPy speed race
+│   └── README.md              # Matrix library and CLI documentation
 │
 ├── 📂 Mathematics_and_Algorithms/
-│   ├── fibonacci.py           # Iterative Fibonacci sequence with time benchmarking
-│   ├── pascals_triangle.py    # Combinatorial Pascal's Triangle via nCr factorials
-│   ├── power_series.py        # Power Series Taylor expansion computations
-│   ├── quadratic_roots.py     # Quadratic formula discriminant evaluator
-│   ├── armstrong_number.py    # Armstrong / Narcissistic number verifier
-│   ├── factorial.py           # Iterative factorial computation
-│   ├── base_conversion.py     # Decimal to arbitrary Base-N number converter
-│   └── equation_solver.py     # Diophantine solver for x + y + z = N
+│   ├── armstrong_number.py
+│   ├── base_conversion.py
+│   ├── equation_solver.py
+│   ├── factorial.py
+│   ├── fibonacci.py
+│   ├── interbase_conversion.py
+│   ├── pascal's_triangle.py
+│   ├── power_series.py
+│   ├── Power_Series.xlsx
+│   └── quadratic_roots.py
 │
 └── 📂 Utilities/
-    ├── countdown_timer.py     # Interactive CLI countdown timer
-    ├── random_generator.py    # Random number generator scripts
-    ├── digits_in_string.py    # String digit filter and counter
-    └── star_patterns.py       # CLI star/triangle pattern renderer
+    ├── countdown_timer.py
+    ├── digits_in_string.py
+    ├── num_patterns.py
+    ├── random_generator.py
+    └── star_patterns.py
 ```
 
 ---
@@ -61,9 +67,9 @@ This repository aggregates foundational Python implementations covering:
 ## 🚀 Detailed Module Descriptions
 
 ### 1. 🗂️ Data Structures
-- **Stack (`stack.py`)**: Menu-driven stack supporting `Push`, `Pop`, `Peek`, `OverFlow`, `IsEmpty`, and `Size` validations.
-- **Queue (`queue.py`)**: First-In-First-Out (FIFO) structure supporting `Enqueue`, `Dequeue`, `Peek`, `IsFull`, `IsEmpty`, and `Size`.
-- **Deque (`deque.py`)**: Double-Ended Queue with front and rear insertions and deletions (`InsertionFront`, `InsertionRear`, `DeletionFront`, `DeletionRear`).
+- See [Data Structures documentation](Data_Structures/README.md) for the API, complexity, examples, and capacity behavior.
+- **Linked lists**: `1. Linked-List.py` runs the singly linked-list menu; `2. Doubly Linked-List.py` runs the doubly linked-list menu.
+- **Stack (`4. Stack.py`)**, **Queue (`5. Queue.py`)**, and **Deque (`3. Deque.py`)**: Interactive examples backed by `Data_Lib.py`.
 
 ### 2. 🔍 Searching & Sorting
 - **Binary Search**: Fast $O(\log N)$ search on sorted arrays using array midpoint partitioning.
@@ -72,26 +78,34 @@ This repository aggregates foundational Python implementations covering:
 - **Sorting Algorithms**: Pure Python implementations of **Bubble Sort**, **Selection Sort**, and **Insertion Sort**.
 
 ### 3. 📐 Linear Algebra & Matrix Computing
-- **Matrix Operations**: Flexible matrix instantiation (manual input, random matrices, string conversion) and matrix multiplication.
-- **Determinants**: Computations of 2x2 and higher-order matrix determinants.
+- **`Matrix_Lib.py`**: Dense matrix construction and arithmetic, transpose, trace, determinant, minor/cofactor/adjugate, RREF, rank, inverse, solving, powers, and PLU decomposition.
+- **`main.py`**: Interactive creation/loading, workspace management, matrix operations, and a NumPy multiplication speed race.
+- See [Linear Algebra documentation](Linear_Algebra/README.md) for setup, examples, and numerical limitations.
 
 ### 4. 🧮 Mathematical Logic & Numerical Methods
-- **Fibonacci Series**: Optimized iterative dynamic memoization reducing recursive complexity from $O(2^N)$ down to $O(N)$ time with runtime benchmarking via `time`.
+- **Fibonacci Series**: Builds the requested sequence iteratively in $O(N)$ time and $O(N)$ space, and reports the generation time.
 - **Pascal's Triangle**: Evaluates combinatorial rows using $nCr = \frac{n!}{r!(n-r)!}$.
-- **Base Conversions**: Modular arithmetic for converting decimal numbers into arbitrary base systems.
+- **Base Conversions**: Conversion utilities for decimal-to-base and inter-base conversion.
 - **Equations**: Solver evaluating combinations of linear equations, quadratic equations, and equations of the form $x + y + z = N$.
 
 ---
 
 ## 🛠️ Usage & Execution
 
-All scripts are written in standard **Python 3** without external third-party dependencies required.
+Most scripts use standard **Python 3** without third-party dependencies. The NumPy Speed Race in `Linear_Algebra/main.py` requires NumPy.
 
 To run any script interactively:
-```bash
-python3 Data_Structures/stack.py
-python3 Searching_and_Sorting/binary_search.py
-python3 Mathematics_and_Algorithms/fibonacci.py
+```powershell
+python ".\Data_Structures\4. Stack.py"
+python .\Searching_and_Sorting\binary_search.py
+python .\Mathematics_and_Algorithms\fibonacci.py
+python .\Linear_Algebra\main.py
+```
+
+Install NumPy if you want to use the speed-race menu option:
+
+```powershell
+python -m pip install numpy
 ```
 
 ---
