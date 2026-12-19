@@ -150,7 +150,7 @@ def operations_menu():
             return
         if num not in (2, 3, 7):
             workspace[ops[num][0]] = Result
-        print(f"{ops[num][0]} has Completed Succesfully!")
+        print(f"{ops[num][0]} has Completed Successfully!")
         if num in (1, 4, 5, 6):
             print("The Resultant Matrix is:\n", Result)
         if num in (2, 3, 7):
@@ -178,7 +178,7 @@ def operations_menu():
         if Result is None:
             return
         workspace[ops[num][0]] = Result
-        print(f"{ops[num][0]} has Completed Succesfully!")
+        print(f"{ops[num][0]} has Completed Successfully!")
         print(f"The Resultant Matrix is:{workspace[ops[num][0]]}")
     elif num == 11 or num == 12:
         r, c = read_int("Enter Row:"), read_int("Enter Column:")
@@ -189,7 +189,7 @@ def operations_menu():
         )
         if Result is None:
             return
-        print(f"{ops[num][0]} has Completed Succesfully!")
+        print(f"{ops[num][0]} has Completed Successfully!")
         print(f"The {ops[num][0]} for r={r},c={c} is:{Result}")
     elif num != 17:
         B = input(f"Name of Matrix-2 for {ops[num][0]}?:")
@@ -216,7 +216,7 @@ def operations_menu():
         if Result is None:
             return
         workspace[ops[num][0]] = Result
-        print(f"{ops[num][0]} has Completed Succesfully!")
+        print(f"{ops[num][0]} has Completed Successfully!")
         print(f"The Resultant Matrix is: {workspace[ops[num][0]]}")
 
 
@@ -257,7 +257,8 @@ def manage_workspace_menu(choice=None):
                         workspace[A][i],
                         "\n",
                     )
-            print(f"{A} - {workspace[A].__repr__()}:\n", workspace[A])
+            else:
+                print(f"{A} - {workspace[A].__repr__()}:\n", workspace[A])
 
 
 def speed_race_menu():

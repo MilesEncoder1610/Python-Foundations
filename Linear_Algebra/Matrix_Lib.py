@@ -111,7 +111,7 @@ class Matrix:
                 if lines:
                     row = len(lines)
                     column = len(lines[0].replace(",", " ").split())
-                    return Matrix.StrMat("".join(lines), row, column)
+                    return Matrix.StrMat(" ".join(lines), row, column)
                 else:
                     return print("File Empty, Hence No Matrix Created!")
             except FileNotFoundError:
@@ -288,8 +288,6 @@ class Matrix:
                 row += 1
                 if row == self.row:
                     break
-            if row == self.row:
-                continue
             (
                 Matrix1.Matrix[i * self.row : (i + 1) * self.row],
                 Matrix1.Matrix[row * self.row : (row + 1) * self.row],
