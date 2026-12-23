@@ -1,23 +1,24 @@
 # Data Structures
 
-This directory contains reusable linked-list, deque, queue, and stack implementations in
-`Data_Lib.py`, plus interactive CLI examples.
+This folder contains pure-Python implementations of singly and doubly linked lists, a deque, a FIFO queue, and a LIFO stack. `Data_Lib.py` provides the reusable classes; five separate scripts provide interactive command-line demonstrations.
 
-## Usage
+## Features
 
-From the repository root:
+- Singly linked list with front, back, and positional insertion; deletion, search, and display
+- Doubly linked list with O(1) operations at both ends and front/back peeking
+- Deque with insertion, deletion, and peeking at both ends
+- Queue (FIFO) and stack (LIFO) interfaces built on the deque
+- Optional fixed capacity for deque, queue, and stack; unbounded by default
+- Interactive menus demonstrating each data structure
 
-```python
-from Data_Structures.Data_Lib import Deque, Queue, Stack
-```
+## Requirements
 
-To use the linked lists, import them separately:
+- Python 3.3 or newer
+- No third-party packages are required
 
-```python
-from Data_Structures.Data_Lib import DoubleLinkedList, SingleLinkedList
-```
+## Quick start
 
-Run interactive examples:
+From the repository root, run any one of the interactive examples:
 
 ```powershell
 python ".\Data_Structures\1. Linked-List.py"
@@ -27,27 +28,31 @@ python ".\Data_Structures\4. Stack.py"
 python ".\Data_Structures\5. Queue.py"
 ```
 
-`1. Linked-List.py` runs the singly linked-list menu, while
-`2. Doubly Linked-List.py` runs the doubly linked-list menu.
+Each script runs its own menu and exits when you select its Exit option. These
+are separate programs; run them one at a time.
 
-## Complexity
+## Usage
 
-| Structure | Operation | Time complexity |
-|---|---|---|
-| Singly linked list | Front insertion/deletion | O(1) |
-| Singly linked list | Back insertion, positional insertion, value deletion, search | O(n) |
-| Doubly linked list | Front/back insertion and deletion | O(1) |
-| Deque | Front/rear insertion and deletion, peek | O(1) |
-| Queue | Enqueue, dequeue, peek | O(1) |
-| Stack | Push, pop, top | O(1) |
+Import the reusable classes from the repository root:
 
-## `SingleLinkedList`
+```python
+from Data_Structures.Data_Lib import (
+    Deque,
+    DoubleLinkedList,
+    Queue,
+    SingleLinkedList,
+    Stack,
+)
+```
 
-Positions used by `Insert_at` are 1-based. Valid positions are `1` through
-`Size() + 1`.
+### Singly linked list
 
-The `1. Linked-List.py` interactive menu exposes insertion, deletion,
-search, emptiness, size, and display operations.
+`SingleLinkedList` provides `InsertFront(value)`, `InsertBack(value)`,
+`Insert_at(position, value)`, `Delete_Front()`, `Delete_value(value)`,
+`Search(value)`, `isEmpty()`, `Size()`, and string display. `Insert_at` uses
+1-based positions. `Search` returns a boolean. Deletion methods return `True`
+when they remove an item and `False` when the requested item cannot be removed;
+`Delete_value` removes the first matching value.
 
 ```python
 items = SingleLinkedList()
@@ -60,23 +65,13 @@ assert items.Search(15)
 assert items.Size() == 3
 ```
 
-`Delete_Front()` removes the head and returns `True` on success or `False` when
-the list is empty. `Delete_value(key)` removes the first matching node and returns
-`True`; it returns `False` if the list is empty or the key is not found. These
-methods report success rather than returning the removed value.
+### Doubly linked list
 
-Pass an integer position to `Insert_at`. Positions outside the valid range, and
-non-integer positions, print `"Non Valid!"` and leave the list unchanged.
-
-## `DoubleLinkedList`
-
-Front and back operations are O(1), and the list tracks both head and tail pointers.
-Deleting the only node clears both pointers.
-
-`Delete_Front()` and `Delete_Back()` return the removed value, or `False` when the
-list is empty. `PeekFront()` and `PeekBack()` return `None` when the list is empty.
-The `2. Doubly Linked-List.py` interactive menu exposes both-end insertion/deletion,
-front/back peeking, emptiness, size, and display operations.
+`DoubleLinkedList` provides `InsertFront(value)`, `InsertBack(value)`,
+`Delete_Front()`, `Delete_Back()`, `PeekFront()`, `PeekBack()`, `isEmpty()`,
+`Size()`, and string display. It keeps both head and tail pointers, so insertion,
+deletion, and peeking at either end take O(1) time. Deletion returns the removed
+value, or `False` if the list is empty; peeking returns `None` when empty.
 
 ```python
 items = DoubleLinkedList()
@@ -89,62 +84,81 @@ assert items.Delete_Front() == 10
 assert items.Delete_Back() == 20
 ```
 
-## `Deque`
+### Deque, queue, and stack
+
+`Deque(Length=-1)` provides `InsertFront(value)`, `InsertRear(value)`,
+`DeletionFront()`, `DeletionBack()`, `GetFront()`, `GetBack()`, `UnderFlow()`,
+`OverFlow()`, and `Size()`.
+
+`Queue(Length=-1)` exposes `Enqueue(value)`, `Dequeue()`, `Peek()`,
+`UnderFlow()`, `OverFlow()`, and `Size()`. It follows FIFO order.
+
+`Stack(Length=-1)` exposes `Push(value)`, `Pop()`, `Top()`, `UnderFlow()`,
+`OverFlow()`, and `Size()`. It follows LIFO order.
 
 ```python
 deque = Deque(2)
 deque.InsertFront(10)
 deque.InsertRear(20)
-
-assert deque.GetFront() == 10
-assert deque.GetBack() == 20
+assert (deque.GetFront(), deque.GetBack()) == (10, 20)
 assert deque.DeletionFront() == 10
 assert deque.DeletionBack() == 20
-```
 
-`Deque()`, `Queue()`, and `Stack()` default to `Length=-1`, which means unbounded.
-Use `Length=0` for a structure that accepts no elements, or a positive integer
-for a fixed capacity. At capacity, insertion prints `"OverFlow Error!"` and does
-not add the element. A non-integer capacity silently falls back to the
-unbounded default.
-
-## `Queue`
-
-A queue is FIFO: new elements are added at the rear and removed from the front.
-
-```python
-queue = Queue(2)
+queue = Queue()
 queue.Enqueue(10)
 queue.Enqueue(20)
-
 assert queue.Peek() == 10
-assert queue.Dequeue() == 10
-assert queue.Dequeue() == 20
-```
+assert (queue.Dequeue(), queue.Dequeue()) == (10, 20)
 
-## `Stack`
-
-A stack is LIFO: elements are pushed to and popped from the top.
-
-```python
-stack = Stack(2)
+stack = Stack()
 stack.Push(10)
 stack.Push(20)
-
 assert stack.Top() == 20
-assert stack.Pop() == 20
-assert stack.Pop() == 10
+assert (stack.Pop(), stack.Pop()) == (20, 10)
 ```
 
-## Overflow and Underflow
+### Operation complexity
 
-Overflow and underflow operations print messages and do not raise exceptions:
+| Structure | Operations | Time |
+|---|---|---|
+| Singly linked list | Front insertion/deletion | O(1) |
+| Singly linked list | Back/positional insertion, value deletion, search | O(n) |
+| Doubly linked list | Front/back insertion, deletion, and peeking | O(1) |
+| Deque | Front/rear insertion, deletion, and peeking | O(1) |
+| Queue | Enqueue, dequeue, and peek | O(1) |
+| Stack | Push, pop, and top | O(1) |
 
-- Overflow: `"OverFlow Error!"`
-- Underflow: `"UnderFlow Error!"`
+The structures use O(n) space for n stored elements. Size and emptiness checks
+are O(1).
 
-`OverFlow()` and `UnderFlow()` return booleans and are useful for checking state
-before an insertion or deletion.
+## Input formats
 
-On an empty deque, `DeletionFront()` and `DeletionBack()` print the underflow
-message and return `None`.
+The library classes accept Python values as elements; they do not restrict
+elements to numbers. The interactive scripts convert inserted values (and
+search/deletion keys for the singly linked-list menu) to integers.
+
+`Insert_at(position, value)` accepts 1-based positions from `1` through
+`Size() + 1`. Invalid positions print `"Non Valid!"` and leave the list
+unchanged.
+
+The deque, queue, and stack capacity is passed as `Length`. A negative integer
+(the default is `-1`) means unbounded; a positive integer sets a maximum size,
+and `0` creates a structure that cannot accept elements. The interactive
+scripts prompt for a capacity; pressing Enter selects the unbounded default.
+
+## Behavior and limitations
+
+- `UnderFlow()` returns whether the structure is empty; `OverFlow()` returns
+  whether a bounded structure is at capacity. For an unbounded structure,
+  `OverFlow()` is always false.
+- Inserting into a full deque, queue, or stack prints `"OverFlow Error!"` and
+  does not add the value.
+- Removing from an empty deque, queue, or stack prints `"UnderFlow Error!"` and
+  returns `None`. Its peek operation also returns `None` when empty.
+- Empty linked-list deletions return `False` rather than printing an error.
+  Singly linked-list deletion returns a success boolean; doubly linked-list
+  deletion returns the removed value.
+- Passing a non-integer `Length` directly to a library constructor silently
+  selects the unbounded default. The interactive scripts convert entered
+  capacities and menu choices with `int()` and do not catch invalid text, so
+  non-numeric input can raise `ValueError`.
