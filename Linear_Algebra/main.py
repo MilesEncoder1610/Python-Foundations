@@ -22,6 +22,7 @@ def time_repeated_operation(operation, repetitions):
 
     start = perf_counter()
     for _ in range(repetitions):
+        # Keep the last result so the benchmark can verify correctness afterward.
         result = operation()
     return perf_counter() - start, result
 
@@ -140,6 +141,7 @@ def operations_menu():
     if A not in workspace:
         print("Matrix not found in workspace!")
         return
+    # Unary operations occupy 1-8; the remaining groups need extra inputs.
     if num > 0 and num < 9:
         Result = (
             ops[num][1](workspace[A])
@@ -203,6 +205,8 @@ def operations_menu():
             if B == "PLU Decomposition":
                 return print("Only Possible If Already Present; Hence Return!")
             create_matrix_menu(B)
+        # PLU decompositions are stored as (P, L, U), so resolve a selected
+        # factor before calling the same operation used for ordinary matrices.
         if A != "PLU Decomposition":
             if B != "PLU Decomposition":
                 Result = ops[num][1](workspace[A], workspace[B])
@@ -245,6 +249,7 @@ def manage_workspace_menu(choice=None):
                 if i == "PLU Decomposition":
                     for j in range(3):
                         print(f"{i[j]} - {value[j].__repr__()}")
+            return
         else:
             A = input("Which Matrix to Display?: ")
             if A not in workspace:

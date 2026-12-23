@@ -5,6 +5,7 @@ from random import random
 class Matrix:
     def __init__(self, row=2, column=2, data=None):
         self.row, self.column = row, column
+        # Store entries in row-major order, padding short input and truncating long input.
         self.Matrix = (
             data[: min(row * column, len(data)) :]
             + [0] * max(0, row * column - len(data))
@@ -59,6 +60,7 @@ class Matrix:
             return inv ** (-exp) if inv else print("Hence Not Possible")
         Matrix1 = Matrix.I(self.row)
         current = self
+        # Exponentiation by squaring reduces the number of matrix products to O(log exp).
         while exp:
             res = exp & 1
             exp >>= 1
@@ -170,6 +172,7 @@ class Matrix:
         sign = 1
         for i in range(self.row):
             if Det[i * (self.row + 1)] == 0:
+                # Move a nonzero entry into the pivot position; a row swap flips the determinant.
                 largest = i
                 for k in range(i + 1, self.row):
                     if abs(Det[k * self.row + i]) > abs(Det[largest * self.row + i]):
@@ -184,6 +187,7 @@ class Matrix:
                     Det[i * (self.row + 1) : (i + 1) * self.row],
                 )
                 sign *= -1
+            # Eliminate entries below this pivot; the diagonal product gives the determinant.
             for j in range(i + 1, self.row):
                 val = Det[j * self.row + i]
                 for k in range(i, self.row):
@@ -223,6 +227,8 @@ class Matrix:
         if rank < self.row - 1:
             return Matrix(self.row, self.row)
         else:
+            # For rank n-1, the RREFs of A and A.T provide null vectors used
+            # to construct the rank-one adjugate.
             R, R1 = self.RREF(), self.T().RREF()
             sideA = sideB = 0
             I = J = -1
@@ -250,6 +256,7 @@ class Matrix:
             return print(
                 "Only Square-Matrices with non-Zero Determinant are Invertible!"
             )
+        # Gauss-Jordan elimination on [A | I] transforms the right half into A^-1.
         Matrix1 = Matrix(self.row, 2 * self.row)
         for i in range(self.row):
             for j in range(2 * self.row):
@@ -283,6 +290,7 @@ class Matrix:
         Matrix2 = Matrix.I(self.row)
         P = Matrix.I(self.row)
         for i in range(self.row - 1):
+            # Swap rows when the current pivot is zero and apply the same swap to P.
             row = i
             while Matrix1.Matrix[row * self.row + i] == 0:
                 row += 1
@@ -310,6 +318,7 @@ class Matrix:
                 Matrix2.Matrix[i * self.row : i * (self.row + 1)],
             )
             for j in range(i + 1, self.row):
+                # Save each elimination multiplier in L, then eliminate below the pivot in U.
                 Matrix2.Matrix[j * self.row + i] = round(
                     Matrix1.Matrix[j * self.row + i]
                     / Matrix1.Matrix[i * (self.row + 1)],
@@ -332,6 +341,7 @@ class Matrix:
         rank = 0
         for i in range(min(self.row, self.column)):
             row = i
+            # Find a usable pivot, advancing across columns with no nonzero entry.
             while abs(Matrix1.Matrix[row * self.column + side]) < 1e-6:
                 row += 1
                 if row == self.row:
