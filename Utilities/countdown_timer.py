@@ -5,5 +5,4 @@ while num != 0:
     print("Time remaining:", num, "seconds")
     sleep(1)
     num -= 1
-else:
-    print("Time's Up!")
+print("Time's Up!")

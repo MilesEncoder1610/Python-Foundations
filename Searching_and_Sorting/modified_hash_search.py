@@ -25,7 +25,7 @@ def Hash(list1, key):
     for j in range(len(str(max(list1)))):
         newlist = []
         for i in range(10):
-            newlist.append(list())
+            newlist.append([])
         for k in temp1:
             c = "0" * j + str(k)
             dig = int(c[-1 - j])

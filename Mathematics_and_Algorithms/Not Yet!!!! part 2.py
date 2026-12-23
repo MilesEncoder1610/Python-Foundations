@@ -5,8 +5,8 @@ def Power_Series(num, exp):
     import pandas as pd
 
     expo = [float(f"{(i + 1) * 0.01:.2f}") for i in range(int(100 * exp))]
-    file = open("Power Series_Steps.txt", "w")
-    file.close()
+    with open("Power Series_Steps.txt", "w") as file:
+        pass
     dict1 = {}
     dict2 = {}
     f = time()
