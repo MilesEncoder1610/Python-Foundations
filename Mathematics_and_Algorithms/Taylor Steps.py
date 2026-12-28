@@ -25,14 +25,18 @@ import pandas as pd
 
 def exp_grid(max_exp, exp_size):
     return np.round(
-        np.arange(1, round(max_exp / exp_size) + 1) * exp_size, len(f"{exp_size}")
+        np.arange(1, int(np.floor(np.nextafter(max_exp / exp_size, np.inf))) + 1)
+        * exp_size,
+        len(f"{exp_size}"),
     )
 
 
 def Log_grid(max_base, base_size):
     return np.log(
         1
-        + np.arange(round(1 + (max_base - 1) / base_size, len(f"{max_base}")))
+        + np.arange(
+            1 + int(np.floor(round((max_base - 1) / base_size, len(f"{max_base}"))))
+        )
         * base_size
     )
 
@@ -119,44 +123,68 @@ def Plot(Results):
 
 def Run():
     print(
-        "Welcome🙏\nToday we are dealing with an Interesting Question......\nHow many Steps does it take for Machine for Converging a Taylor Series?\nLET'S FIND OUT!"
+        "Welcome!\nThis experiment estimates how many Taylor-series terms are needed "
+        "for float64 convergence when evaluating b^y."
     )
-    Base = float(input("Enter the Base till which considered: "))
-    Base_size = float(input("Enter Base Step-Size: "))
-    Exp = float(input("Enter the Exponent till which considered: "))
-    Exp_size = float(input("Enter Exponent Step-Size: "))
-    print(
-        f"The Experiment is Being Run on Base-Numbers {{1, {1 + Base_size}, {1 + 2 * Base_size},.....{Base}}} with Exponents {{{Exp_size}, {2 * Exp_size},.....{Exp}}}"
-    )
+    Base = float(input("Enter the maximum base to test (must be at least 1): "))
+    while Base < 1:
+        Base = float(input("Base must be at least 1. Enter another value: "))
+    Base_size = float(input("Enter the positive base step size: "))
+    while Base_size <= 0:
+        Base_size = float(
+            input("Base step size must be greater than 0. Enter another!!: ")
+        )
+    Exp = float(input("Enter the maximum exponent to test (must be greater than 0): "))
+    while Exp <= 0:
+        Exp = float(
+            input("Maximum exponent must be greater than 0. Enter another value: ")
+        )
+    Exp_size = float(input("Enter the positive exponent step size: "))
+    while Exp_size <= 0:
+        Exp_size = float(
+            input("Exponent step size must be greater than 0. Try another!!: ")
+        )
+    if Exp < Exp_size:
+        print(
+            f"No exponent samples fit: the first step ({Exp_size:g}) is greater "
+            f"than the maximum exponent ({Exp:g})."
+        )
+        return
     Exp_Grid = exp_grid(Exp, Exp_size)
     Log_Grid = Log_grid(Base, Base_size)
+    print(
+        f"Base samples start at 1, increase by {Base_size:g}, and do not exceed "
+        f"{Base:g}; the last sampled base is {np.exp(Log_Grid[-1]):g}."
+    )
+    print(
+        f"Exponent samples start at {Exp_size:g}, increase by {Exp_size:g}, and "
+        f"do not exceed {Exp:g}; the last sampled exponent is {Exp_Grid[-1]:g}."
+    )
     Results = [
         Summary(steps_conv(Log_Grid, exp), exp, Log_Grid[-1]) for exp in Exp_Grid
     ]
     print("All Results Have been Successfully Captured!")
-    text_path = input(
-        "Enter The Name of The Text-File in which You want to save your Data: "
+    text_path = (
+        input("Text output file name (without .txt): ") + ".txt"
     )
-    excel_path = input(
-        "Enter The Name of The Excel-File in which you want to save your Data: "
+    excel_path = (
+        input("Excel output file name (without .xlsx): ") + ".xlsx"
     )
     while True:
         try:
-            File(
-                Results,
-                text_path + f"{'' if text_path.endswith('.txt') else '.txt'}",
-                excel_path + f"{'' if excel_path.endswith('.xlsx') else '.xlsx'}",
-            )
+            File(Results, text_path, excel_path)
             break
         except PermissionError:
             print(
-                "The Excel-File is open, Hence Data Saving Not Possible! Please Close Immediately"
+                "Could not save the results. A selected file may be open or access "
+                "may be denied."
             )
-            inp = input("Are You Done Closing?: ").lower()
+            inp = input("Is The File-Access Fixed: ").lower()
             if inp in {"yes", "y"}:
                 continue
+            return
     print(
-        "The Data Has been Written into the Files in which You want. You can Now safely take a Look....."
+        f"The Data Has been Written into {text_path} & {excel_path}. You can Now safely take a Look....."
     )
     print("A Plot of The Exponent v/s The Steps has been Given too.... Take a Look!")
     Plot(Results)
