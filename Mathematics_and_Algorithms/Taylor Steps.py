@@ -108,7 +108,7 @@ def Plot(Results):
         linewidth=3,
         label="Predicted Modal Steps",
     )
-    ax.set_title("Taylor Series Prediction: Actual vs Prediction", fontsize=16)
+    ax.set_title("Taylor Series Prediction: Actual vs Prediction", fontsize=13)
     ax.set_xlabel("Exponent", fontsize=14)
     ax.set_ylabel("Steps", fontsize=14)
     ax.grid(True, linestyle=":", alpha=0.6)
