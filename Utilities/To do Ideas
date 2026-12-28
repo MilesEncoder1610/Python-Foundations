@@ -1,0 +1,23 @@
+
+Mini Utilities Upgrade Master List (For Later)
+
+1. Architecture & Code Hygiene (Across All Files)
+• Separate Logic from I/O: Keep core functions pure (take parameters, return results) and move all input() and print() statements into a separate menu or if __name__ == "__main__": block.
+• Domain Modules + Launcher: Split utilities into separate files by topic (timers.py, strings.py, patterns.py, rng.py) and optionally tie them together with one main.py launcher menu.
+• Bulletproof Inputs: Wrap numeric prompts in try / except ValueError so invalid text never crashes the program.
+2. timers.py (Countdown Timer)
+• Drift-Free Timing: Use time.monotonic() to track the target end time instead of relying on sleep(1) alone.
+• Single-Line Display: Update the countdown in place using carriage return (\r) and optionally draw a visual progress bar ([████░░░░]).
+• Flexible Time Input & Modes: Parse formats like "90", "1m 30s", or "01:30", trigger a terminal bell (\a) at zero, or add a Pomodoro (work/break) mode and a lap stopwatch.
+3. strings.py (Digit Detector)
+• Character Breakdown: Count uppercase letters, lowercase letters, digits, whitespace, and special symbols in one pass.
+• Password Strength Checker: Score passwords (Weak / Medium / Strong) based on length, character variety, and weak patterns.
+• Mini Tokenizer / Lexer: Scan a string and split it into labeled tokens (NUMBER, WORD, OPERATOR, SYMBOL).
+4. patterns.py (Combined Star & Number Pattern Generator)
+• Shape Modes: Support left-aligned, right-aligned, centered pyramids, inverted triangles, diamonds, and hollow borders.
+• Fill Modes: Let the user pick stars (*), custom symbols (#, @), sequential row numbers (1 2 3), letters (A B C), or Pascal's Triangle values.
+• 2D Canvas Buffer: Render shapes onto a 2D grid of spaces first so shapes can be mirrored, rotated, or placed side-by-side.
+5. rng.py (Random Range Roller)
+• Input Safety & UX: Auto-swap x and y if x > y, make "Continue?" case-insensitive (y / yes), and add a clean newline after printing rolls.
+• No-Duplicates Mode & Games: Add a unique-draw mode (lottery/deck style without replacement) or flip it into a Higher/Lower guessing game with attempt tracking.
+• Dice Notation & Stats: Parse tabletop dice expressions like "3d6 + 2" and display summary stats (min, max, average, frequency histogram).

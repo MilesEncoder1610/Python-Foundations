@@ -1,0 +1,17 @@
+I reviewed all seven files in `Searching_and_Sorting`. The folder has a useful start on basic algorithms, but a few examples teach confusing behavior or have correctness issues.
+
+### Fix these first
+- **Inconsistent search results:** `binary_search.py` and `linear_search.py` return 1-based positions, while Python convention is usually 0-based. When an item is absent, they return `None`, but the demo still says it was found. Pick and document one convention, and handle misses clearly. Also document that binary search requires sorted input.
+- **The letter search doesn’t check exact words:** `letter_search.py` matches prefixes, fails when there are duplicate matches, and can raise an `IndexError` for words shorter than the query. Decide whether it should be exact lookup or prefix search, then implement and name it accordingly.
+- **The “hash search” can report a nonexistent value:** `modified_hash_search.py` filters by digits, but doesn’t ensure the key and list values have the same number of digits. I ran its actual function on `[12]` searching for `112`; it reported one match. It also assumes the list is nonempty. Either correct and document its constraints, or rename it to describe the digit-bucket approach; it isn’t a typical hash-table search.
+- **The mode calculation is wrong:** `insertion_sort.py` also computes a mode, but its range omits the largest value. For `[1, 2, 2]`, the calculation misses the true mode. Move that extra calculation to its own example and use `collections.Counter` or a correctly bounded count.
+
+### Improve the examples
+- **Avoid hiding the algorithm behind sorting:** The demos in `linear_search.py` and `binary_search.py` use a custom sort that repeatedly finds and removes the minimum, which is quadratic-time and changes the data before searching. Keep the linear-search demo’s original order; for binary search, sort explicitly and explain why.
+- **Add early exit to bubble sort:** `bubble_sort.py` can stop when a full pass makes no swaps. That’s a good lesson in best-case versus worst-case complexity.
+- **Make examples reusable:** Put interactive demos behind `if __name__ == "__main__":`, use `snake_case`, and make mutation behavior clear. This will let you import the algorithms for tests without triggering prompts.
+
+### Good next topics
+For searching, try first/last occurrence, lower/upper bounds with `bisect`, and binary search on the answer. For sorting, add merge sort and quicksort, then compare them with Python’s built-in `sorted()`/`.sort()`. A short comparison table covering time complexity, stability, and extra space would make the folder much more useful for revision.
+
+I verified the concrete search and mode examples above using the code’s function bodies. I didn’t modify any files.

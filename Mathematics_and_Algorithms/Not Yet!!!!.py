@@ -6,25 +6,29 @@ def Fact_recursion(n):
 
 def Fact_iteration(n):
     prod = 1
-    for i in range(2, n):
+    for i in range(2, n + 1):
         prod *= i
+    return prod
+
 
 def prime_helper(n):
-    list1=[1]*(n-1)
-    for i in range(n-1):
-        if(list1[i]==1):
-            yield i+2
-        for j in range((i+1)**2,n-1,i+2):
-            list1[j]+=1
-        
+    list1 = [True] * (n - 1)
+    for i in range(n - 1):
+        if list1[i]:
+            yield i + 2
+            for j in range(i * (i + 4) + 2, n - 1, i + 2):
+                list1[j] = False
+
+
 def Fact_primes(n):
-    Fact=1
-    primes=prime_helper(n)
+    from math import prod
+    primes = prime_helper(n)
+    expo = {}
     for i in primes:
-        exp=0
-        j=1
-        while n//i**j:
-            exp+=n//(i**j)
-            j+=1
-        Fact*=i**exp
-    return Fact
+        temp = n
+        exp = 0
+        while temp:
+            temp //= i
+            exp += temp
+        expo[exp] = [i] if exp not in expo else expo[exp].append(i)
+    return prod(expo[j]**j for j in expo)
