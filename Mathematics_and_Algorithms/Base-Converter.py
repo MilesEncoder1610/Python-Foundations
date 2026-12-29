@@ -9,13 +9,13 @@ def base_convert(num, base):
 
 def main():
     try:
-        Base_org = int(input("Enter The Base in which Number will be Entered: "))
+        base_org = int(input("Enter The Base in which Number will be Entered: "))
         base = int(input("Enter the Base to which You want to Convert: "))
-        while Base_org < 2 or Base_org > 36:
-            Base_org = int(
+        while base_org < 2 or base_org > 36:
+            base_org = int(
                 input("Given Base is not in [2, 36]! Give the Correct Base Now: ")
             )
-        number = int(input(f"Enter Number in Base {Base_org}: "), Base_org)
+        number = int(input(f"Enter Number in Base {base_org}: "), base_org)
         while base < 2 or base > 36:
             base = int(
                 input("Given Base is not in [2, 36]! Give the Correct Base Now: ")
@@ -23,7 +23,7 @@ def main():
         while number < 0:
             number = int(
                 input("Given Number is Invalid! Give the Correct Number Now: "),
-                Base_org,
+                base_org,
             )
     except ValueError:
         return print("Non-Numeric Data Entered! Exiting From Program....")

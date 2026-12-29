@@ -1,26 +1,23 @@
-def Linear_Search(List1, key):
-    for i, j in enumerate(List1):
+def linear_search(list1, key):
+    for i, j in enumerate(list1):
         if j == key:
             return i
 
 
-def Binary_Search(List1, key):
-    First, Last = 0, len(List1) - 1
-    while First <= Last:
-        mid = (First + Last) // 2
-        if List1[mid] == key:
+def binary_search(list1, key):
+    first, last = 0, len(list1) - 1
+    while first <= last:
+        mid = (first + last) // 2
+        if list1[mid] == key:
             return mid
-        elif List1[mid] > key:
-            Last = mid - 1
+        elif list1[mid] > key:
+            last = mid - 1
         else:
-            First = mid + 1
+            first = mid + 1
 
 
-def Letter_Search(List1, key):
+def letter_search(list1, key):
     key = key.lower()
-    for idx, word in enumerate(List1):
+    for idx, word in enumerate(list1):
         if key == word.lower():
             return idx
-
-def Hash_Search(List1,key):
-    

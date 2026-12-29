@@ -26,8 +26,8 @@ def fibo_iterative(n):
 def fibo_matrix(n):
     if n < 2:
         return n
-    Matrix = np.array([1, 1, 1, 0], dtype=int if n <= 92 else object).reshape(2, 2)
-    return np.linalg.matrix_power(Matrix, n - 1)[0, 0]
+    matrix = np.array([1, 1, 1, 0], dtype=int if n <= 92 else object).reshape(2, 2)
+    return np.linalg.matrix_power(matrix, n - 1)[0, 0]
 
 
 @cache
@@ -89,7 +89,7 @@ def main():
     if yes.strip().lower() in {"yes", "y"}:
         print(
             *(
-                f"The {i}th Fibonacci Number is: {val}"
+                f"The Fibonacci Number {i} is: {val}"
                 for i, val in enumerate(fibo_iterative(n), 1)
             ),
             sep="\n",

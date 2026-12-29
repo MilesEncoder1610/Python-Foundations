@@ -31,7 +31,7 @@ def exp_grid(max_exp, exp_size):
     )
 
 
-def Log_grid(max_base, base_size):
+def log_grid(max_base, base_size):
     return np.log(
         1
         + np.arange(
@@ -57,34 +57,34 @@ def steps_conv(log_arr, exp):
     return steps
 
 
-def Stirling(Log_Base, exp):
-    x = Log_Base * exp
+def stirling(log_base, exp):
+    x = log_base * exp
     if not x:
         return 1.0
-    C1, C2 = np.log(2 * np.pi) / 2 + np.log(np.finfo(float).eps) + x, 1 + np.log(x)
+    c1, c2 = np.log(2 * np.pi) / 2 + np.log(np.finfo(float).eps) + x, 1 + np.log(x)
     n = x * np.e - np.log(np.finfo(float).eps)
-    Condn = True
-    while Condn:
-        f = C1 + (n + 0.5) * np.log(n) - C2 * n
-        df = 1 + np.log(n) + 0.5 / n - C2
+    condn = True
+    while condn:
+        f = c1 + (n + 0.5) * np.log(n) - c2 * n
+        df = 1 + np.log(n) + 0.5 / n - c2
         frac = f / df
         n -= frac
-        Condn = abs(frac) >= 1e-12 * n
+        condn = abs(frac) >= 1e-12 * n
     return n
 
 
-def Summary(steps, exp, Log_Base):
-    bin = Counter(steps[::-1].tolist())
-    mode = bin.most_common(1)[0][0]
+def summary(steps, exp, log_base):
+    counts = Counter(steps[::-1].tolist())
+    mode = counts.most_common(1)[0][0]
     return {
         "Exponent": exp,
-        "Step-Counts": bin,
+        "Step-Counts": counts,
         "Modal Steps": mode,
-        "Stirling Prediction": np.ceil(round(Stirling(Log_Base, exp), 2)),
+        "Stirling Prediction": np.ceil(round(stirling(log_base, exp), 2)),
     }
 
 
-def File(step_arr, text_path, excel_path):
+def file(step_arr, text_path, excel_path):
     with open(text_path, "w") as file:
         file.writelines(
             f"The Tally for Exponent {f'{i['Exponent']}'} is: {dict.__repr__(i['Step-Counts'])}\n"
@@ -98,15 +98,15 @@ def File(step_arr, text_path, excel_path):
     )
 
 
-def Plot(Results):
-    expo = [i["Exponent"] for i in Results]
-    Steps = [i["Modal Steps"] for i in Results]
-    Strlng = [i["Stirling Prediction"] for i in Results]
+def plot(results):
+    expo = [i["Exponent"] for i in results]
+    steps = [i["Modal Steps"] for i in results]
+    stirling_steps = [i["Stirling Prediction"] for i in results]
     _, ax = plt.subplots(figsize=(5, 5))
-    ax.plot(expo, Steps, color="royalblue", linewidth=3, label="Actual Modal Steps")
+    ax.plot(expo, steps, color="royalblue", linewidth=3, label="Actual Modal Steps")
     ax.plot(
         expo,
-        Strlng,
+        stirling_steps,
         color="red",
         linestyle="--",
         linewidth=3,
@@ -121,47 +121,48 @@ def Plot(Results):
     plt.show()
 
 
-def Run():
+def run():
     print(
         "Welcome!\nThis experiment estimates how many Taylor-series terms are needed "
         "for float64 convergence when evaluating b^y."
     )
-    Base = float(input("Enter the maximum base to test (must be at least 1): "))
-    while Base < 1:
-        Base = float(input("Base must be at least 1. Enter another value: "))
-    Base_size = float(input("Enter the positive base step size: "))
-    while Base_size <= 0:
-        Base_size = float(
+    base = float(input("Enter the maximum base to test (must be at least 1): "))
+    while base < 1:
+        base = float(input("Base must be at least 1. Enter another value: "))
+    base_size = float(input("Enter the positive base step size: "))
+    while base_size <= 0:
+        base_size = float(
             input("Base step size must be greater than 0. Enter another!!: ")
         )
-    Exp = float(input("Enter the maximum exponent to test (must be greater than 0): "))
-    while Exp <= 0:
-        Exp = float(
+    exp = float(input("Enter the maximum exponent to test (must be greater than 0): "))
+    while exp <= 0:
+        exp = float(
             input("Maximum exponent must be greater than 0. Enter another value: ")
         )
-    Exp_size = float(input("Enter the positive exponent step size: "))
-    while Exp_size <= 0:
-        Exp_size = float(
+    exp_size = float(input("Enter the positive exponent step size: "))
+    while exp_size <= 0:
+        exp_size = float(
             input("Exponent step size must be greater than 0. Try another!!: ")
         )
-    if Exp < Exp_size:
+    if exp < exp_size:
         print(
-            f"No exponent samples fit: the first step ({Exp_size:g}) is greater "
-            f"than the maximum exponent ({Exp:g})."
+            f"No exponent samples fit: the first step ({exp_size:g}) is greater "
+            f"than the maximum exponent ({exp:g})."
         )
         return
-    Exp_Grid = exp_grid(Exp, Exp_size)
-    Log_Grid = Log_grid(Base, Base_size)
+    exp_grid_values = exp_grid(exp, exp_size)
+    log_grid_values = log_grid(base, base_size)
     print(
-        f"Base samples start at 1, increase by {Base_size:g}, and do not exceed "
-        f"{Base:g}; the last sampled base is {np.exp(Log_Grid[-1]):g}."
+        f"Base samples start at 1, increase by {base_size:g}, and do not exceed "
+        f"{base:g}; the last sampled base is {np.exp(log_grid_values[-1]):g}."
     )
     print(
-        f"Exponent samples start at {Exp_size:g}, increase by {Exp_size:g}, and "
-        f"do not exceed {Exp:g}; the last sampled exponent is {Exp_Grid[-1]:g}."
+        f"Exponent samples start at {exp_size:g}, increase by {exp_size:g}, and "
+        f"do not exceed {exp:g}; the last sampled exponent is {exp_grid_values[-1]:g}."
     )
-    Results = [
-        Summary(steps_conv(Log_Grid, exp), exp, Log_Grid[-1]) for exp in Exp_Grid
+    results = [
+        summary(steps_conv(log_grid_values, exponent), exponent, log_grid_values[-1])
+        for exponent in exp_grid_values
     ]
     print("All Results Have been Successfully Captured!")
     text_path = (
@@ -172,7 +173,7 @@ def Run():
     )
     while True:
         try:
-            File(Results, text_path, excel_path)
+            file(results, text_path, excel_path)
             break
         except PermissionError:
             print(
@@ -187,8 +188,8 @@ def Run():
         f"The Data Has been Written into {text_path} & {excel_path}. You can Now safely take a Look....."
     )
     print("A Plot of The Exponent v/s The Steps has been Given too.... Take a Look!")
-    Plot(Results)
+    plot(results)
 
 
 if __name__ == "__main__":
-    Run()
+    run()

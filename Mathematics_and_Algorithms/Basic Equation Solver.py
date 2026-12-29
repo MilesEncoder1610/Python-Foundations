@@ -2,7 +2,7 @@ def linear_solver(a, b):
     return -b / a if a else not b
 
 
-def EqnSolver(n, var):
+def eqn_solver(n, var):
     for i in n:
         if i == var or i == 1:
             continue
@@ -11,10 +11,10 @@ def EqnSolver(n, var):
 
 
 def simul_eqn_solver(n, arr):
-    np_A = arr[:, :-1]
-    np_b = arr[:, -1]
-    np_Aug_rank = np.linalg.matrix_rank(arr)
-    Soln, _, np_A_rank, _ = np.linalg.lstsq(np_A, np_b)
+    np_A = arr[:, :-1]  # noqa: N806
+    np_B = arr[:, -1]  # noqa: N806
+    np_Aug_rank = np.linalg.matrix_rank(arr)  # noqa: N806
+    Soln, _, np_A_rank, _ = np.linalg.lstsq(np_A, np_B)  # noqa: N806
     condn = None if np_A_rank < np_Aug_rank else np_A_rank == n
     return Soln, condn
 
@@ -70,7 +70,7 @@ while True:
                 1: float(input("Enter value of n: ")),
             }
             var = input("Which Variable do you want to solve for?🤔: ").lower()
-            ans = EqnSolver(set1, var) if var in set1 else None
+            ans = eqn_solver(set1, var) if var in set1 else None
             if not isinstance(ans, bool):
                 print(
                     "No such Variable; Try Again!"
@@ -93,7 +93,7 @@ while True:
             print(
                 f"Solving The System of {eqn} Equations in The Form: {' + '.join(f'a{str(i + 1).translate(sub)}x{str(i + 1).translate(sub)}' for i in range(n))} = b"
             )
-            np_Aug = np.zeros((eqn, n + 1), dtype=float)
+            np_aug = np.zeros((eqn, n + 1), dtype=float)
             for i in range(eqn):
                 a = input(
                     f"Enter Coefficents and Constant-Term of Equation {i + 1} (separated By space): "
@@ -102,8 +102,8 @@ while True:
                     a = input(
                         f"{'Less' if len(a) < n + 1 else 'More'} Data Detected! Enter for Equation {i + 1} again...: "
                     ).split()
-                np_Aug[i] = list(map(float, a))
-            Ans, Cond = simul_eqn_solver(n, np_Aug)
+                np_aug[i] = list(map(float, a))
+            Ans, Cond = simul_eqn_solver(n, np_aug)
             if Cond is None:
                 print("The Given System Has No Solutions.... 😞")
                 continue

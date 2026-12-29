@@ -3,13 +3,13 @@ from math import comb
 ops = {1: "Get The Pascal Triangle's Row", 2: "Print Pascal's Triangle upto given Rows"}
 
 
-def Pascal_print(row):
+def pascal_print(row):
     w = len(str(comb(row, row // 2))) + 1
     for i in range(row + 1):
-        yield "".join(f"{n:^{w}}" for n in Pascal_row(i)).center(w * row)
+        yield "".join(f"{n:^{w}}" for n in pascal_row(i)).center(w * row)
 
 
-def Pascal_row(row):
+def pascal_row(row):
     num = 1
     line = ["1"]
     for j in range(row // 2):
@@ -33,11 +33,11 @@ def main():
     if choice == 1:
         row = read_int("Enter The Row Number From Pascal's Triangle: ")
         print(
-            f"The {row}{'st' if row == 1 else 'nd' if row == 2 else 'rd' if row == 3 else 'th'} Row of Pascal's Triangle is: {' '.join(Pascal_row(row - 1))}"
+            f"The {row}{'st' if row == 1 else 'nd' if row == 2 else 'rd' if row == 3 else 'th'} Row of Pascal's Triangle is: {' '.join(pascal_row(row - 1))}"
         )
     elif choice == 2:
         row = read_int("Enter The Number of Rows in Pascal's Triangle: ")
-        print("\n".join(Pascal_print(row - 1)))
+        print("\n".join(pascal_print(row - 1)))
     else:
         return print("No Correct Option Selected")
 
