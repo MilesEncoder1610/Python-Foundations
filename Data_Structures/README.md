@@ -13,7 +13,7 @@ This folder contains pure-Python implementations of singly and doubly linked lis
 
 ## Requirements
 
-- Python 3.3 or newer
+- Python 3.6 or newer (the interactive scripts use f-strings)
 - No third-party packages are required
 
 ## Quick start
@@ -45,76 +45,79 @@ from Data_Structures.Data_Lib import (
 )
 ```
 
+Methods use `snake_case`; class names use CapWords, following standard Python
+conventions.
+
 ### Singly linked list
 
-`SingleLinkedList` provides `InsertFront(value)`, `InsertBack(value)`,
-`Insert_at(position, value)`, `Delete_Front()`, `Delete_value(value)`,
-`Search(value)`, `isEmpty()`, `Size()`, and string display. `Insert_at` uses
-1-based positions. `Search` returns a boolean. Deletion methods return `True`
+`SingleLinkedList` provides `insert_front(value)`, `insert_back(value)`,
+`insert_at(position, value)`, `delete_front()`, `delete_value(value)`,
+`search(value)`, `is_empty()`, `size()`, and string display. `insert_at` uses
+1-based positions. `search` returns a boolean. Deletion methods return `True`
 when they remove an item and `False` when the requested item cannot be removed;
-`Delete_value` removes the first matching value.
+`delete_value` removes the first matching value.
 
 ```python
 items = SingleLinkedList()
-items.InsertFront(10)
-items.InsertBack(20)
-items.Insert_at(2, 15)
+items.insert_front(10)
+items.insert_back(20)
+items.insert_at(2, 15)
 
 assert str(items) == "10->15->20"
-assert items.Search(15)
-assert items.Size() == 3
+assert items.search(15)
+assert items.size() == 3
 ```
 
 ### Doubly linked list
 
-`DoubleLinkedList` provides `InsertFront(value)`, `InsertBack(value)`,
-`Delete_Front()`, `Delete_Back()`, `PeekFront()`, `PeekBack()`, `isEmpty()`,
-`Size()`, and string display. It keeps both head and tail pointers, so insertion,
+`DoubleLinkedList` provides `insert_front(value)`, `insert_back(value)`,
+`delete_front()`, `delete_back()`, `peek_front()`, `peek_back()`, `is_empty()`,
+`size()`, and string display. It keeps both head and tail pointers, so insertion,
 deletion, and peeking at either end take O(1) time. Deletion returns the removed
 value, or `False` if the list is empty; peeking returns `None` when empty.
 
 ```python
 items = DoubleLinkedList()
-items.InsertBack(10)
-items.InsertBack(20)
+items.insert_back(10)
+items.insert_back(20)
 
-assert items.PeekFront() == 10
-assert items.PeekBack() == 20
-assert items.Delete_Front() == 10
-assert items.Delete_Back() == 20
+assert items.peek_front() == 10
+assert items.peek_back() == 20
+assert items.delete_front() == 10
+assert items.delete_back() == 20
 ```
 
 ### Deque, queue, and stack
 
-`Deque(Length=-1)` provides `InsertFront(value)`, `InsertRear(value)`,
-`DeletionFront()`, `DeletionBack()`, `GetFront()`, `GetBack()`, `UnderFlow()`,
-`OverFlow()`, and `Size()`.
+`Deque(length=-1)` provides `insert_front(value)`, `insert_rear(value)`,
+`deletion_front()`, `deletion_back()`, `get_front()`, `get_back()`,
+`under_flow()`, `over_flow()`, and `size()`.
 
-`Queue(Length=-1)` exposes `Enqueue(value)`, `Dequeue()`, `Peek()`,
-`UnderFlow()`, `OverFlow()`, and `Size()`. It follows FIFO order.
+`Queue(length=-1)` exposes `enqueue(value)`, `dequeue()`, `peek()`,
+`under_flow()`, `over_flow()`, and `size()`. It follows FIFO order.
 
-`Stack(Length=-1)` exposes `Push(value)`, `Pop()`, `Top()`, `UnderFlow()`,
-`OverFlow()`, and `Size()`. It follows LIFO order.
+`Stack(length=-1)` exposes `push(value)`, `pop()`, `top()`, `under_flow()`,
+`over_flow()`, and `size()`. It follows LIFO order.
 
 ```python
 deque = Deque(2)
-deque.InsertFront(10)
-deque.InsertRear(20)
-assert (deque.GetFront(), deque.GetBack()) == (10, 20)
-assert deque.DeletionFront() == 10
-assert deque.DeletionBack() == 20
+deque.insert_front(10)
+deque.insert_rear(20)
+assert (deque.get_front(), deque.get_back()) == (10, 20)
+assert deque.deletion_front() == 10
+assert deque.deletion_back() == 20
 
 queue = Queue()
-queue.Enqueue(10)
-queue.Enqueue(20)
-assert queue.Peek() == 10
-assert (queue.Dequeue(), queue.Dequeue()) == (10, 20)
+queue.enqueue(10)
+queue.enqueue(20)
+assert queue.peek() == 10
+assert (queue.dequeue(), queue.dequeue()) == (10, 20)
 
 stack = Stack()
-stack.Push(10)
-stack.Push(20)
-assert stack.Top() == 20
-assert (stack.Pop(), stack.Pop()) == (20, 10)
+stack.push(10)
+stack.push(20)
+assert stack.top() == 20
+assert (stack.pop(), stack.pop()) == (20, 10)
 ```
 
 ### Operation complexity
@@ -137,20 +140,20 @@ The library classes accept Python values as elements; they do not restrict
 elements to numbers. The interactive scripts convert inserted values (and
 search/deletion keys for the singly linked-list menu) to integers.
 
-`Insert_at(position, value)` accepts 1-based positions from `1` through
-`Size() + 1`. Invalid positions print `"Non Valid!"` and leave the list
+`insert_at(position, value)` accepts 1-based positions from `1` through
+`size() + 1`. Invalid positions print `"Non Valid!"` and leave the list
 unchanged.
 
-The deque, queue, and stack capacity is passed as `Length`. A negative integer
+The deque, queue, and stack capacity is passed as `length`. A negative integer
 (the default is `-1`) means unbounded; a positive integer sets a maximum size,
 and `0` creates a structure that cannot accept elements. The interactive
 scripts prompt for a capacity; pressing Enter selects the unbounded default.
 
 ## Behavior and limitations
 
-- `UnderFlow()` returns whether the structure is empty; `OverFlow()` returns
+- `under_flow()` returns whether the structure is empty; `over_flow()` returns
   whether a bounded structure is at capacity. For an unbounded structure,
-  `OverFlow()` is always false.
+  `over_flow()` is always false.
 - Inserting into a full deque, queue, or stack prints `"OverFlow Error!"` and
   does not add the value.
 - Removing from an empty deque, queue, or stack prints `"UnderFlow Error!"` and
@@ -158,7 +161,7 @@ scripts prompt for a capacity; pressing Enter selects the unbounded default.
 - Empty linked-list deletions return `False` rather than printing an error.
   Singly linked-list deletion returns a success boolean; doubly linked-list
   deletion returns the removed value.
-- Passing a non-integer `Length` directly to a library constructor silently
+- Passing a non-integer `length` directly to a library constructor silently
   selects the unbounded default. The interactive scripts convert entered
   capacities and menu choices with `int()` and do not catch invalid text, so
   non-numeric input can raise `ValueError`.

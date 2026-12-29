@@ -1,18 +1,19 @@
-# Implementation Of Deque
+"""Interactive command-line demonstration of ``Deque``."""
+
 from Data_Lib import Deque
 
-length = input("Enter Size Of Deque: ")
-MyD = Deque(int(length)) if length != "" else Deque()
+length = input("Enter Deque capacity (Blank for unbounded): ")
+my_deque = Deque(int(length)) if length != "" else Deque()
 a = {
-    1: ("InsertFront", MyD.InsertFront),
-    2: ("InsertRear", MyD.InsertRear),
-    3: ("DeletionFront", MyD.DeletionFront),
-    4: ("DeletionBack", MyD.DeletionBack),
-    5: ("GetFront", MyD.GetFront),
-    6: ("GetBack", MyD.GetBack),
-    7: ("UnderFlow", MyD.UnderFlow),
-    8: ("OverFlow", MyD.OverFlow),
-    9: ("Size", MyD.Size),
+    1: ("Insert Front", my_deque.insert_front),
+    2: ("Insert Rear", my_deque.insert_rear),
+    3: ("Delete Front", my_deque.deletion_front),
+    4: ("Delete Back", my_deque.deletion_back),
+    5: ("Get Front", my_deque.get_front),
+    6: ("Get Back", my_deque.get_back),
+    7: ("Is Empty", my_deque.under_flow),
+    8: ("Is Full", my_deque.over_flow),
+    9: ("Size", my_deque.size),
     10: ("Exit", None),
 }
 print("The Operations Possible are: ")

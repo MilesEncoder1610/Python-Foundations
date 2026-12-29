@@ -1,16 +1,17 @@
-# Implementation Of Doubly Linked List
+"""Interactive command-line demonstration of ``DoubleLinkedList``."""
+
 from Data_Lib import DoubleLinkedList
 
-MyList = DoubleLinkedList()
+my_list = DoubleLinkedList()
 a = {
-    1: ("InsertFront", MyList.InsertFront),
-    2: ("InsertBack", MyList.InsertBack),
-    3: ("Delete_Front", MyList.Delete_Front),
-    4: ("Delete_Back", MyList.Delete_Back),
-    5: ("PeekFront", MyList.PeekFront),
-    6: ("PeekBack", MyList.PeekBack),
-    7: ("UnderFlow", MyList.isEmpty),
-    8: ("Size", MyList.Size),
+    1: ("Insert Front", my_list.insert_front),
+    2: ("Insert Back", my_list.insert_back),
+    3: ("Delete Front", my_list.delete_front),
+    4: ("Delete Back", my_list.delete_back),
+    5: ("Peek Front", my_list.peek_front),
+    6: ("Peek Back", my_list.peek_back),
+    7: ("Is Empty", my_list.is_empty),
+    8: ("Size", my_list.size),
     9: ("Display", None),
     10: ("Exit", None),
 }
@@ -28,7 +29,7 @@ while True:
         ele = int(input("Enter The Element For Insertion: "))
         a[b][1](ele)
     elif b == 9:
-        print(MyList)
+        print(my_list)
     elif b in a:
         print(a[b][1]())
     else:

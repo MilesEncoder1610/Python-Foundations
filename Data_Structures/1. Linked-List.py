@@ -1,16 +1,17 @@
-# Implementation Of Singly Linked List
+"""Interactive command-line demonstration of ``SingleLinkedList``."""
+
 from Data_Lib import SingleLinkedList
 
-MyList = SingleLinkedList()
+my_list = SingleLinkedList()
 a = {
-    1: ("InsertFront", MyList.InsertFront),
-    2: ("InsertBack", MyList.InsertBack),
-    3: ("Insert_at", MyList.Insert_at),
-    4: ("Delete_Front", MyList.Delete_Front),
-    5: ("Delete_value", MyList.Delete_value),
-    6: ("Search", MyList.Search),
-    7: ("UnderFlow", MyList.isEmpty),
-    8: ("Size", MyList.Size),
+    1: ("Insert Front", my_list.insert_front),
+    2: ("Insert Back", my_list.insert_back),
+    3: ("Insert At Position", my_list.insert_at),
+    4: ("Delete Front", my_list.delete_front),
+    5: ("Delete Value", my_list.delete_value),
+    6: ("Search", my_list.search),
+    7: ("Is Empty", my_list.is_empty),
+    8: ("Size", my_list.size),
     9: ("Display", None),
     10: ("Exit", None),
 }
@@ -32,10 +33,10 @@ while True:
         ele = int(input("Enter The Element For Insertion: "))
         a[b][1](pos, ele)
     elif b in (5, 6):
-        key = int(input("Enter The Value: "))
+        key = int(input("Enter the value: "))
         print(a[b][1](key))
     elif b == 9:
-        print(MyList)
+        print(my_list)
     elif b in a:
         print(a[b][1]())
     else:

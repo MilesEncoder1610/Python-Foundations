@@ -1,15 +1,16 @@
-# Implementation Of Queue
+"""Interactive command-line demonstration of ``Queue``."""
+
 from Data_Lib import Queue
 
-length = input("Enter Size Of Queue: ")
+length = input("Enter queue capacity (leave blank for unbounded): ")
 MyQ = Queue(int(length)) if length != "" else Queue()
 a = {
-    1: ("Enqueue", MyQ.Enqueue),
-    2: ("Dequeue", MyQ.Dequeue),
-    3: ("Peek", MyQ.Peek),
-    4: ("UnderFlow", MyQ.UnderFlow),
-    5: ("OverFlow", MyQ.OverFlow),
-    6: ("Size", MyQ.Size),
+    1: ("Enqueue", MyQ.enqueue),
+    2: ("Dequeue", MyQ.dequeue),
+    3: ("Peek", MyQ.peek),
+    4: ("Is Empty", MyQ.under_flow),
+    5: ("Is Full", MyQ.over_flow),
+    6: ("Size", MyQ.size),
     7: ("Exit", None),
 }
 print("The Operations Possible are: ")

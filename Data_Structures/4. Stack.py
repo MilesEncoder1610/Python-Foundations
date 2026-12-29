@@ -1,15 +1,16 @@
-# Implementation Of Stack
+"""Interactive command-line demonstration of ``Stack``."""
+
 from Data_Lib import Stack
 
-length = input("Enter The Size Of Desired Stack:")
+length = input("Enter Stack capacity (Blank for unbounded): ")
 GlassStack = Stack(int(length)) if length != "" else Stack()
 a = {
-    1: ("Push", GlassStack.Push),
-    2: ("Pop", GlassStack.Pop),
-    3: ("Top", GlassStack.Top),
-    4: ("UnderFlow", GlassStack.UnderFlow),
-    5: ("OverFlow", GlassStack.OverFlow),
-    6: ("Size", GlassStack.Size),
+    1: ("Push", GlassStack.push),
+    2: ("Pop", GlassStack.pop),
+    3: ("Top", GlassStack.top),
+    4: ("Is Empty", GlassStack.under_flow),
+    5: ("Is Full", GlassStack.over_flow),
+    6: ("Size", GlassStack.size),
     7: ("Exit", None),
 }
 print("The Operations Possible are: ")
