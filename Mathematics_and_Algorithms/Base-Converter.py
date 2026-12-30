@@ -1,6 +1,19 @@
+"""Convert nonnegative integers between bases 2 through 36."""
+
+
 def base_convert(num, base):
+    """Represent a nonnegative integer in the requested base.
+
+    Args:
+        num: Nonnegative integer to convert.
+        base: Target base from 2 through 36.
+
+    Returns:
+        The converted number as an uppercase string.
+    """
     list1 = []
     digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    # Repeated division yields least-significant digits first.
     while num:
         list1.append(digits[num % base])
         num //= base
@@ -8,6 +21,7 @@ def base_convert(num, base):
 
 
 def main():
+    """Prompt for a number and bases, then print the converted representation."""
     try:
         base_org = int(input("Enter The Base in which Number will be Entered: "))
         base = int(input("Enter the Base to which You want to Convert: "))

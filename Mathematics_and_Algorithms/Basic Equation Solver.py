@@ -1,8 +1,32 @@
+"""Interactive solvers for linear, simultaneous, quadratic, and exponential equations."""
+
+
 def linear_solver(a, b):
+    """Solve ``a*x + b = 0``.
+
+    Args:
+        a: Coefficient of ``x``.
+        b: Constant term.
+
+    Returns:
+        The unique solution, or ``True`` for infinitely many solutions and
+        ``False`` when no solution exists if ``a`` is zero.
+    """
     return -b / a if a else not b
 
 
 def eqn_solver(n, var):
+    """Solve a three-variable linear equation for one selected variable.
+
+    Args:
+        n: Mapping of variable coefficients and the constant under key ``1``.
+           This mapping is mutated while the other variable values are read.
+        var: Variable name to solve for.
+
+    Returns:
+        The unique value, or a boolean indicating an underdetermined or
+        inconsistent equation when the selected coefficient is zero.
+    """
     for i in n:
         if i == var or i == 1:
             continue
@@ -11,15 +35,38 @@ def eqn_solver(n, var):
 
 
 def simul_eqn_solver(n, arr):
+    """Solve an augmented system of linear equations using least squares.
+
+    Args:
+        n: Number of variables.
+        arr: Augmented coefficient matrix, with the constant column last.
+
+    Returns:
+        A pair containing the solution vector and a status: ``True`` for a
+        unique solution, ``False`` for infinitely many solutions, or ``None``
+        when the system is inconsistent.
+    """
     np_A = arr[:, :-1]  # noqa: N806
     np_B = arr[:, -1]  # noqa: N806
     np_Aug_rank = np.linalg.matrix_rank(arr)  # noqa: N806
     Soln, _, np_A_rank, _ = np.linalg.lstsq(np_A, np_B)  # noqa: N806
+    # A larger augmented rank means inconsistent; otherwise rank identifies uniqueness.
     condn = None if np_A_rank < np_Aug_rank else np_A_rank == n
     return Soln, condn
 
 
 def quadratic_solver(a, b, c):
+    """Solve ``a*x**2 + b*x + c = 0``.
+
+    Args:
+        a: Quadratic coefficient.
+        b: Linear coefficient.
+        c: Constant term.
+
+    Returns:
+        The two roots. If ``a`` is zero, returns the linear solution and
+        ``True`` as a marker that the equation reduced to a linear one.
+    """
     if a == 0:
         return linear_solver(b, c), True
     return (-b + (b**2 - 4 * a * c) ** (0.5)) / (2 * a), (
@@ -28,6 +75,17 @@ def quadratic_solver(a, b, c):
 
 
 def exponential_solver(a, m, c, b):
+    """Solve ``a**(m*x + c) = b`` for ``x``.
+
+    Args:
+        a: Positive exponential base.
+        m: Coefficient of ``x`` in the exponent.
+        c: Constant term in the exponent.
+        b: Positive target value.
+
+    Returns:
+        The unique solution, or a boolean for the constant-equation cases.
+    """
     from math import log
 
     if a == 1:

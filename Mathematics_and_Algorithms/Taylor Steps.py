@@ -24,6 +24,17 @@ import pandas as pd
 
 
 def exp_grid(max_exp, exp_size):
+    """Build exponent samples from one step through ``max_exp``.
+
+    Args:
+        max_exp: Inclusive maximum exponent.
+        exp_size: Positive spacing between samples.
+
+    Returns:
+        A rounded NumPy array of exponent samples.
+    """
+    # nextafter prevents a floating-point quotient just below an integer
+    # from accidentally dropping the corresponding endpoint sample.
     return np.round(
         np.arange(1, int(np.floor(np.nextafter(max_exp / exp_size, np.inf))) + 1)
         * exp_size,
@@ -32,6 +43,15 @@ def exp_grid(max_exp, exp_size):
 
 
 def log_grid(max_base, base_size):
+    """Build natural-log samples for bases starting at 1.
+
+    Args:
+        max_base: Maximum base to include.
+        base_size: Positive spacing between base samples.
+
+    Returns:
+        A NumPy array containing the natural logs of the sampled bases.
+    """
     return np.log(
         1
         + np.arange(
@@ -42,6 +62,15 @@ def log_grid(max_base, base_size):
 
 
 def steps_conv(log_arr, exp):
+    """Count Taylor-series terms until additions stop changing float64 totals.
+
+    Args:
+        log_arr: Array of natural-log base values.
+        exp: Exponent applied to each base.
+
+    Returns:
+        An integer NumPy array of convergence step counts.
+    """
     x = log_arr * exp
     terms = np.ones_like(log_arr, dtype=float)
     total = np.ones_like(log_arr, dtype=float)
@@ -51,6 +80,7 @@ def steps_conv(log_arr, exp):
         terms[condn] *= x[condn] / steps[condn]
         steps[condn] += 1
         total[condn] += terms[condn]
+        # Keep entries active only while the latest term changes the total.
         condn[condn] = np.isfinite(total[condn]) & (
             total[condn] - terms[condn] != total[condn]
         )
@@ -58,6 +88,15 @@ def steps_conv(log_arr, exp):
 
 
 def stirling(log_base, exp):
+    """Estimate the Taylor-term threshold using a Stirling-based solve.
+
+    Args:
+        log_base: Natural logarithm of a base.
+        exp: Exponent applied to the base.
+
+    Returns:
+        The estimated term count as a float.
+    """
     x = log_base * exp
     if not x:
         return 1.0
@@ -74,6 +113,17 @@ def stirling(log_base, exp):
 
 
 def summary(steps, exp, log_base):
+    """Summarize observed step counts and the Stirling prediction.
+
+    Args:
+        steps: Step counts produced for a set of bases.
+        exp: Exponent associated with those counts.
+        log_base: Natural logarithm of the maximum sampled base.
+
+    Returns:
+        A result dictionary containing the count distribution, mode, and
+        rounded Stirling prediction.
+    """
     counts = Counter(steps[::-1].tolist())
     mode = counts.most_common(1)[0][0]
     return {
@@ -85,6 +135,13 @@ def summary(steps, exp, log_base):
 
 
 def file(step_arr, text_path, excel_path):
+    """Write detailed text results and a summary spreadsheet.
+
+    Args:
+        step_arr: Sequence of per-exponent result dictionaries.
+        text_path: Destination path for the text report.
+        excel_path: Destination path for the Excel summary.
+    """
     with open(text_path, "w") as file:
         file.writelines(
             f"The Tally for Exponent {f'{i['Exponent']}'} is: {dict.__repr__(i['Step-Counts'])}\n"
@@ -99,6 +156,11 @@ def file(step_arr, text_path, excel_path):
 
 
 def plot(results):
+    """Display observed modal steps alongside Stirling predictions.
+
+    Args:
+        results: Sequence of per-exponent result dictionaries.
+    """
     expo = [i["Exponent"] for i in results]
     steps = [i["Modal Steps"] for i in results]
     stirling_steps = [i["Stirling Prediction"] for i in results]
@@ -122,6 +184,7 @@ def plot(results):
 
 
 def run():
+    """Run the interactive convergence benchmark, export its results, and plot them."""
     print(
         "Welcome!\nThis experiment estimates how many Taylor-series terms are needed "
         "for float64 convergence when evaluating b^y."
